@@ -8,8 +8,7 @@
 3.  Create a new branch for your feature or fix (`git checkout -b feature/new-feature`).
 
 ## Code Guidelines
-<!-- TODO: Link to Dart/Flutter style guidelines? -->
-*   Follow standard Dart/Flutter style conventions.
+*   Follow standard Dart/Flutter style conventions [here](https://dart.dev/effective-dart/style#formatting).
 *   If you modify native code (Android/iOS), make sure to test on physical devices due to heavy camera usage.
 
 ---
@@ -81,8 +80,15 @@ If you're developing a new feature that needs text:
 
 1.  Add the new key and value in `it-IT.json`.
 2.  Add the same key in **all** other existing language files.
-<!-- TODO: Maybe we can add a more complete example as it's kind of difficult to figure out here if you don't know much about Flutter -->
 3.  Use the key in Flutter code via the localization method (e.g., `'explore_nav'.tr()`).
+
+*Example in main.dart:*
+```dart
+    return MaterialApp(
+      title: "app_name".tr(),
+      localizationsDelegates: context.localizationDelegates
+    )
+```
 
 ### Verification
 After adding a translation:
