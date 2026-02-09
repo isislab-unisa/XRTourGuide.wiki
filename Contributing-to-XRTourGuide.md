@@ -8,7 +8,7 @@
 3.  Create a new branch for your feature or fix (`git checkout -b feature/new-feature`).
 
 ## Code Guidelines
-*   Follow standard Dart/Flutter style conventions.
+*   Follow standard Dart/Flutter style conventions [here](https://dart.dev/effective-dart/style#formatting).
 *   If you modify native code (Android/iOS), make sure to test on physical devices due to heavy camera usage.
 
 ---
@@ -19,7 +19,7 @@ XR Tour Guide natively supports multiple languages. The base language is current
 
 ### File Structure
 Translations are located in:
-`mobile/assets/translations/`
+`mobile/assets/translations/`.
 
 Each JSON file represents a language (e.g., `it-IT.json`, `en-US.json`).
 
@@ -55,7 +55,7 @@ Each JSON file represents a language (e.g., `it-IT.json`, `en-US.json`).
     ```
     
 5. Language Registration
-After creating the JSON file, you need to register the new language in the EasyLocalization initialization in main.dart by adding `'es', 'ES'` to the `supportedLocales` list.
+After creating the JSON file, you need to register the new language in the EasyLocalization initialization in `main.dart` by adding `'es', 'ES'` to the `supportedLocales` list.
 
     *Example in main.dart:*
     ```dart
@@ -82,8 +82,17 @@ If you're developing a new feature that needs text:
 2.  Add the same key in **all** other existing language files.
 3.  Use the key in Flutter code via the localization method (e.g., `'explore_nav'.tr()`).
 
+*Example in main.dart:*
+```dart
+    return MaterialApp(
+      title: "app_name".tr(),
+      localizationsDelegates: context.localizationDelegates
+    )
+```
+
 ### Verification
 After adding a translation:
 1.  Run `flutter pub get`.
 2.  Run `flutter run`.
+<!-- TODO: Maybe we can add a screenshot of the language selection screen -->
 3.  Launch the app and change the language from settings ("Profile" -> "Language") to verify that translated texts are shown correctly.

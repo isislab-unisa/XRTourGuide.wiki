@@ -2,7 +2,7 @@
 
 ## 1. Project Overview
 
-The **XR Tour Guide** is a Flutter-based mobile application that enables users to experience guided tours through physical locations. The application operates in two distinct modes—**Online** and **Offline**—allowing for seamless usage regardless of network connectivity.
+The **XR Tour Guide** is a Flutter-based mobile application that enables users to experience guided tours through physical locations. The application operates in two distinct modes: **Online** and **Offline**, allowing for seamless usage regardless of network connectivity.
 
 The core innovation is its **Visual Recognition System**, which uses computer vision to identify real-world waypoints (landmarks, statues, buildings) and overlay digital content using **Augmented Reality (AR)**.
 
@@ -12,7 +12,7 @@ The core innovation is its **Visual Recognition System**, which uses computer vi
 
 The application is built using a modular architecture to ensure scalability and maintainability.
 
-* **Framework:** Flutter (Dart)
+* **Framework:** Flutter using the Dart programminglanguage.
 * **State Management:** `flutter_riverpod` for dependency injection and reactive state management. For example, `nearbyToursProvider` manages the list of available tours, while `tourServiceProvider` exposes the business logic.
 * **Networking:** `dio` for HTTP requests with interceptors for authentication and base URL management.
 * **Local Storage:** `flutter_secure_storage` for tokens and `path_provider` for file system access.
@@ -26,9 +26,9 @@ The application relies on a hierarchical data model managed by `TourService`. A 
 * **Tour:** The root entity containing metadata (`title`, `category`, `totViews`, `rating`) and a list of top-level waypoints.
 * It can be one of three types: **Exterior**, **Interior** or **Mixed**, each one with the major difference being if the waypoints of the tour are georeferenced or not.
 * **Waypoint:** Represents a specific Point of Interest (POI). It contains:
-* `id`, `title`, `description`: Display content.
-* `latitude`, `longitude`: Geolocation for the map (Except for Interior Tours).
-* `images`: A list of strings used for both display galleries and visual recognition training.
+    * `id`, `title`, `description`: Display content.
+    * `latitude`, `longitude`: Geolocation for the map (Except for Interior Tours).
+    * `images`: A list of strings used for both display galleries and visual recognition training.
 
 
 * **Sub-Tour (Recursive Waypoint):** The app handles complex locations (e.g., a museum with multiple rooms) marked as Mixed via **Sub-Tours**. In the frontend model, these are represented as `Waypoint` objects that contain a populated `subWaypoints` list.
@@ -37,7 +37,7 @@ The application relies on a hierarchical data model managed by `TourService`. A 
 graph TD
     %% Nodi Principali
     Tour["Tour Object"]
-    
+
     subgraph "Main Waypoint List"
         W1["Waypoint 1<br/>(Standard)"]
         W2["Waypoint 2<br/>(Container / Sub-Tour)"]
@@ -69,9 +69,9 @@ graph TD
 The `TourService` is responsible for bridging the backend API and the UI. It performs a specific data transformation to handle sub-tours.
 
 * **Fetching Waypoints:** When `getWaypointsByTour(tourId)` is called:
-1. It fetches raw JSON from `/tour_waypoints/{id}`.
-2. It first parses the standard `waypoints` list.
-3. **Sub-Tour Transformation:** It checks for a `sub_tours` field in the response. If present, it iterates through them and transforms each sub-tour into a "Container Waypoint".
+    1. It fetches raw JSON from `/tour_waypoints/{id}`.
+    2. It first parses the standard `waypoints` list.
+    3. **Sub-Tour Transformation:** It checks for a `sub_tours` field in the response. If present, it iterates through them and transforms each sub-tour into a "Container Waypoint".
 * The `sub_tour` metadata becomes the Container Waypoint's title and description.
 * The `sub_tour`'s nested waypoints are parsed and assigned to the `subWaypoints` field of the Container Waypoint.
 * This unifies the UI logic: everything is a `Waypoint`, but some have children.
@@ -113,23 +113,23 @@ sequenceDiagram
 The `OfflineStorageService` manages the complex task of replicating this hierarchy on the local file system.
 
 * **Directory Structure:**
-```text
-/offline_tours_data
-  /tour_{id}
-    tour_data.json       # Serialized metadata
-    training_data.json   # TFLite embeddings for recognition
-    tour_{id}.pmtiles    # Vector map tiles
-    /waypoint_{id}       # Assets for main waypoints
-      image_0.jpg
-      audio.mp3
-    /waypoint_{sub_id}   # Assets for sub-waypoints (flat structure)
 
-```
+    ```text
+    /offline_tours_data
+    /tour_{id}
+        tour_data.json       # Serialized metadata
+        training_data.json   # TFLite embeddings for recognition
+        tour_{id}.pmtiles    # Vector map tiles
+        /waypoint_{id}       # Assets for main waypoints
+        image_0.jpg
+        audio.mp3
+        /waypoint_{sub_id}   # Assets for sub-waypoints (flat structure)
+    ```
 
 
 * **Download Logic:**
-1. **Map Download:** Fetches the `.pmtiles` file from `/cut_map/{id}/`.
-2. **Recursive Processing:** The `downloadTourOffline` method iterates through both main waypoints and sub-tours.
+    1. **Map Download:** Fetches the `.pmtiles` file from `/cut_map/{id}/`.
+    2. **Recursive Processing:** The `downloadTourOffline` method iterates through both main waypoints and sub-tours.
 * For each waypoint (main or sub), it calls `_processWaypointOffline`.
 * **Resource Fetching:** It downloads linked media (audio, video, PDF) and images. It handles URL rewriting to ensure `attachment=True` is passed to the API for direct file downloads.
 * **Link Handling:** It specifically parses the `images` list to download gallery photos locally.
@@ -202,10 +202,10 @@ sequenceDiagram
 
 * **Initialization:** Loads a custom **ResNet50** TFLite model and a tour-specific JSON index (`training_data.json`) containing embeddings and ORB features.
 * **Pipeline:**
-1. **Preprocessing:** Resize/Crop to 224x224 and normalize using ImageNet mean ([0.485, 0.456, 0.406]) and std ([0.229, 0.224, 0.225]).
-2. **Embedding:** TFLite inference produces a vector.
-3. **Search:** Cosine similarity finds top k candidates (Threshold: 0.65).
-4. **Verification:** OpenCV (ORB + RANSAC Homography) extract and verifies the geometric match of features to prevent false positives.
+    1. **Preprocessing:** Resize/Crop to 224x224 and normalize using ImageNet mean ([0.485, 0.456, 0.406]) and std ([0.229, 0.224, 0.225]).
+    2. **Embedding:** TFLite inference produces a vector.
+    3. **Search:** Cosine similarity finds top k candidates (Threshold: 0.65).
+    4. **Verification:** OpenCV (ORB + RANSAC Homography) extract and verifies the geometric match of features to prevent false positives.
 
 ```mermaid
 flowchart TD
@@ -252,8 +252,8 @@ The UI in `lib/tour_details_page.dart` is designed to handle the hierarchical da
 
 
 * **Expand/Collapse:** Maintains specific state lists:
-* `_expandedWaypoints`: Boolean list for top-level items.
-* `_expandedSubWaypoints`: Map<int, List<bool>> to track the state of nested items independently.
+    * `_expandedWaypoints`: Boolean list for top-level items.
+    * `_expandedSubWaypoints`: Map<int, List<bool>> to track the state of nested items independently.
 
 ## 6. Interaction Modes (ARCameraScreen)
 
