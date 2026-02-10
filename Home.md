@@ -1,1 +1,1 @@
-Welcome to the XRTourGuide wiki!
+Welcome to the XRTourGuide Documentation!
