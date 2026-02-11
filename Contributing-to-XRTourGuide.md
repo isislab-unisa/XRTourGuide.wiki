@@ -132,8 +132,8 @@ After adding a translation:
 
 2. **Change the language** in one of these ways:
    - Update your browser's language settings
-   - Use Django's language switcher (if implemented)
-   - Add `?lang=es` to the URL (if using language parameter)
+   - Use Django's language switcher or
+   - Add `/es` to the URL (if using language parameter)
 
 3. **Verify translations** throughout the application:
    - Check all pages and forms
