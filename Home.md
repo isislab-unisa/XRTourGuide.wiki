@@ -3,14 +3,13 @@ Welcome to the XRTourGuide Documentation!
 ## Table of Contents
 
 - [Home](Home.md)
-- [Introduction](Introduction.md)
-- [Authoring platform](Authoring-platform.md)
-- [Authoring platform API (doc)](Authoring-platform-API-doc.md)
-- [Community server](Community-server.md)
-- [Community server API (doc)](Community-Server-API-doc.md)
-- [Mobile application](Mobile-application.md)
-- [Videos & Tutorials](Videos-Tutorials.md)
-- [Contributing to XRTourGuide](Contributing-to-XRTourGuide.md)
+- [Authoring platform](https://github.com/isislab-unisa/XRTourGuide/wiki/Authoring-platform)
+  - [Authoring platform API (doc)](https://github.com/isislab-unisa/XRTourGuide/wiki/Authoring-platform-API-doc)
+- [Community server](https://github.com/isislab-unisa/XRTourGuide/wiki/Community-server)
+  - [Community server API (doc)](https://github.com/isislab-unisa/XRTourGuide/wiki/Community-Server-API-doc)
+- [Mobile application](https://github.com/isislab-unisa/XRTourGuide/wiki/Mobile-application)
+- [Videos & Tutorials](https://github.com/isislab-unisa/XRTourGuide/wiki/Videos-Tutorials)
+- [Contributing to XRTourGuide](https://github.com/isislab-unisa/XRTourGuide/wiki/Contributing-to-XRTourGuide)
 
 ---
 
