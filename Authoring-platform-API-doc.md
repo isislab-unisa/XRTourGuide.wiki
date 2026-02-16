@@ -31,7 +31,7 @@ Check if the service is active.
 
 ### Tours
 
-#### GET `/tour_informations/`
+#### GET `/tour-informations/`
 
 Retrieve all tours with streaming links for default images and waypoint resources.
 
@@ -41,7 +41,7 @@ Retrieve all tours with streaming links for default images and waypoint resource
 - **Authentication**: Not required (AllowAny)
 - **Parameters**: None
 
-** Response **
+**Response**
 
 **Status Code**: 200 OK
 
