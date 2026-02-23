@@ -146,6 +146,22 @@ Increment the view count for a specific tour.
 
 ---
 
+#### POST `/increment-reports/`
+Report a tour. Increments the report count by 1. Requires authentication.
+
+**Request Body:**
+```json
+{
+  "tour_id": 123
+}
+```
+**Response:**
+- `200`: Tour reported successfully
+- `400`: Missing or invalid `tour_id`
+- `404`: Tour not found
+- `500`: Internal server error
+---
+
 ### Waypoints
 
 #### GET `/tour_waypoints/{tour_id}/`
